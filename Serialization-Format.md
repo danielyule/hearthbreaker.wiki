@@ -89,9 +89,9 @@ The Card object gives information about a card currently in the Player's hand.
      "name": String
      "id": Integer
 }
+```
 
 The `id` property should be the same as when the card was still in the deck
-```
 
 ## Secret Object
 
@@ -103,7 +103,7 @@ The Secret object states information about secrets that a player might have
 }
 ```
 
-### CardFilter Object
+## CardFilter Object
 
 The CardFilter object is designed to change the mana cost of one or more of the player's cards.  These filters are not generated as an aura effect by a minion on the board, but are generated as an effect (such as battlecry, deathrattle or a spell)  Examples include Frozen Trap, or Loatheb's Battlecry.
 
@@ -113,6 +113,7 @@ The CardFilter object is designed to change the mana cost of one or more of the 
      "mana_cost_change": Integer,
      "remove_on": "end_turn" | "card_played"
 }
+```
 
 `ids_affected` is a list of integers corresponding to the IDs of the cards that are affected.  These can be either in the deck or in the player's hand.
 
