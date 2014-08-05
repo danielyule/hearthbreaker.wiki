@@ -6,3 +6,4 @@ Current ideas are:
 
  * [[Network Protocol]]
  * [[Effect System]]
+ * [[Serialization Format]]
