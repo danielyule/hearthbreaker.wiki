@@ -7,14 +7,16 @@ The proposed format is a JSON based format.  In most cases it relies on standard
 Some of the objects could possibly be merged into other objects, but are kept separate for discussion's sake.  Later on, they can be combined if necessary (i.e. Deck into an array instead of an array inside an object)
 
 ## Game Object
-At the root is the game object, which consists solely of an array of two Player objects and an integer which gives the index of the player whose turn it is now:
+At the root is the game object, which consists of an array of two Player objects and an integer which gives the index of the player whose turn it is now:
 
 ```javascript
 {
     "players": [Player, Player]
     "active_player": Integer
+    "current_sequence_id": Integer
 }
 ```
+`current_sequence_id` is an integer to keep track of when minions are created.  Each time a new minion is placed, `current_sequence_id` is incremented, and the minion's `sequence_id` is set to the new value.  This allows for proper execution of deathrattles.
 
 ## Player Object
 The Player object houses all information about a Player:
@@ -48,6 +50,10 @@ The Hero object refers to the avatar of the player in game:
      "already_attacked": Boolean
 }
 ```
+
+Most properties are fairly self explanatory.  `frozen_for` is an integer that specifies how many of the player's turns this hero will be frozen for.  If the hero is frozen on the owning player's turn, then it will be frozen for the remainder of that turn, and the next one, so `frozen_for` will be `2`.  If it is frozen on the opposing player's turn, then `frozen_for` will be `1`.  At the end of the owning player's turn, `frozen_for` will be decremented, until it is 0, and the hero is no longer frozen.
+
+If a hero's `windfury` is set to `True`, then the first time the hero attacks in a turn, `used_windfury` will be set to `True`.  The second time, `already_attacked` will be set to `True`.  This gives a way to know if a can still attack.
 
 ## Weapon Object
 The Weapon object simply gives the name of the weapon and its stats.  Any effects (such as from Gladiator's Longbow) can be inferred from the weapon's name
@@ -147,3 +153,38 @@ The Minion object represents a minion as placed on the board.
     "effects": [Effect, Effect, ...]
 }
 ```
+
+Most properties are fairly self explanatory, and `frozen_for`, `windfury_used` and `already_attacked` work similarly to how they work for `Hero`.
+
+`sequence_id` is an integer that indicates when this minion was created, for the purpose of executing deathrattles.  See the discussion in the `Game` object.
+
+## Effect Object
+An effect describes something that has happened to a minion, either from its own text, or as a result of a spell or battlecry.  Aura effects from other minions are not counted, except on the minion that is the source.  For example, if a Stormwind Champion is down, each other minion on the board won't have a "PlusOnePlusOne" effect applied, but StormwindChampion will have a "GiveFriendlyMinionsPlusOnePlusOne" effect on it.
+
+```javascript
+{
+    "name": String
+}
+```
+
+The name of the effect is used as a dictionary key to look up the effect and apply it.  So, it is necessary to have a standardized list of possible effects.  The names would be a description of what happens, like "DestroyRandomMinion" or "GiveAdjancentMinionsPlusTwo".
+
+Another possibility is to have a more complex effect object (similar to the effect system in [Focus](http://fluiddruid.net/forum/viewtopic.php?p=23463&t=4808)) such as
+
+```javascript
+{
+   "type": "stealth",
+   "until": "end_turn"
+}
+```
+
+or
+
+```javascript
+{
+    "type": "increase_attack",
+    "filter": "adjacent_minions",
+    "amount": 2
+}
+
+This gives much more flexibility, and will allow for new effects without needing to add to the list of effects in the dictionary.  It has the downside of being more complex.
