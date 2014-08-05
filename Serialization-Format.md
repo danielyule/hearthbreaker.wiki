@@ -186,5 +186,6 @@ or
     "filter": "adjacent_minions",
     "amount": 2
 }
+```
 
 This gives much more flexibility, and will allow for new effects without needing to add to the list of effects in the dictionary.  It has the downside of being more complex.
