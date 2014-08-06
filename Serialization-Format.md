@@ -135,6 +135,7 @@ The Minion object represents a minion as placed on the board.
 {
     "name": String,
     "sequence_id": Integer,
+    "position": Integer,
     "health": Integer,
     "max_health": Integer,
     "attack": Integer,
@@ -157,6 +158,8 @@ The Minion object represents a minion as placed on the board.
 Most properties are fairly self explanatory, and `frozen_for`, `windfury_used` and `already_attacked` work similarly to how they work for `Hero`.
 
 `sequence_id` is an integer that indicates when this minion was created, for the purpose of executing deathrattles.  See the discussion in the `Game` object.
+
+`position` is a zero based index of where the minion is on the board.
 
 ## Effect Object
 An effect describes something that has happened to a minion, either from its own text, or as a result of a spell or battlecry.  Aura effects from other minions are not counted, except on the minion that is the source.  For example, if a Stormwind Champion is down, each other minion on the board won't have a "PlusOnePlusOne" effect applied, but StormwindChampion will have a "GiveFriendlyMinionsPlusOnePlusOne" effect on it.
