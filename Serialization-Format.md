@@ -115,17 +115,20 @@ The CardFilter object is designed to change the mana cost of one or more of the 
 
 ```javascript
 {
-     "ids_affected": [Integer, Integer,...],
-     "mana_cost_change": Integer,
-     "remove_on": "end_turn" | "card_played"
+     "amount": Integer,
+     "filter": "minion" | "spell" | "secret" | "card",
+     "until": "turn_ended" | "turn_started",
+     "player": 1 | 2
 }
 ```
 
-`ids_affected` is a list of integers corresponding to the IDs of the cards that are affected.  These can be either in the deck or in the player's hand.
+`amount` is the amount to decrease the mana cost of affected cards
 
-`mana_cost_change` is how much the mana cost of the given cards should be affected.  Positive makes the cards cost more, and negative makes the cards cost less
+`card_filter` is the type of cards to affect.  Possible values are "minion", "spell", "secret" and "card"
 
-`remove_on` specifies at what point the filter should be removed.  It can be removed either at the end of the turn of the player who the filter applies to, or cards can be removed when they are played.
+`until`: When to remove this effect.  Possible values are are "turn_started" for the start of the next turn and "turn_ended" for the end of the current turn.  The filter will be removed regardless of the `only_first` property.
+
+`only_first` True if this card filter should be removed the first time a player plays a card which matches the filter
 
 ## Minion Object
 
