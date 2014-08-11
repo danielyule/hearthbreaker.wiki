@@ -118,7 +118,7 @@ The CardFilter object is designed to change the mana cost of one or more of the 
      "amount": Integer,
      "filter": "minion" | "spell" | "secret" | "card",
      "until": "turn_ended" | "turn_started",
-     "player": 1 | 2
+     "only_first": Boolean
 }
 ```
 
