@@ -4,8 +4,6 @@ The following is proposal for a serialization format of the current board state 
 
 The proposed format is a JSON based format.  In most cases it relies on standard Hearthstone Terminology, but a standard for effect names and descriptions will have to be agreed upon.
 
-Some of the objects could possibly be merged into other objects, but are kept separate for discussion's sake.  Later on, they can be combined if necessary (i.e. Deck into an array instead of an array inside an object)
-
 ## Game Object
 At the root is the game object, which consists of an array of two Player objects and an integer which gives the index of the player whose turn it is now:
 
@@ -24,15 +22,22 @@ The Player object houses all information about a Player:
 ```javascript
 {
     "hero": Hero,
-    "deck": Deck,
-    "hand": [Card, Card, ...],
-    "secrets": [Secret, Secret, ...]
+    "deck": [card_name, card_name, ...],
+    "hand": [card_name, card_name, ...],
+    "graveyard": [card_name, card_name, ...],
+    "secrets": [secret_name, secret_name, ...]
     "card_filters": [CardFilter, CardFilter, ...],
     "minions": [Minion, Minion, ...]
     "mana": Integer,
     "max_mana": Integer
 }
 ```
+
+`card_name` and `secret_name` are just string representation of the card's name in English.
+
+`deck` should contain only the cards which are still remaining in the deck.
+
+`graveyard` should contain a list of cards which used to be in the deck, but have since been played or discarded.
 
 ## Hero Object
 The Hero object refers to the avatar of the player in game:
@@ -65,50 +70,6 @@ The Weapon object simply gives the name of the weapon and its stats.  Any effect
      "durability": Integer
 }
 ```
-## Deck Object
-
-The Deck object gives information about what cards are left in the deck.  It is an array of DeckCard objects:
-
-```javascript
-{
-    "cards": [DeckCard, DeckCard,...]
-}
-```
-
-A DeckCard object is simply the name of the card.  Currently, this does not record which cards have already gone by
-
-```javascript
-{
-     "id": Integer
-     "name": String
-}
-```
-
-The `id` property must be unique across DeckCards and Cards.
-
-## Card Object
-
-The Card object gives information about a card currently in the Player's hand.
-
-```javascript
-{
-     "name": String
-     "id": Integer
-}
-```
-
-The `id` property should be the same as when the card was still in the deck
-
-## Secret Object
-
-The Secret object states information about secrets that a player might have
-
-```javascript
-{
-     "name": String
-}
-```
-
 ## CardFilter Object
 
 The CardFilter object is designed to change the mana cost of one or more of the player's cards.  These filters are not generated as an aura effect by a minion on the board, but are generated as an effect (such as battlecry, deathrattle or a spell)  Examples include Frozen Trap, or Loatheb's Battlecry.
