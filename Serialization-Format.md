@@ -22,7 +22,7 @@ The Player object houses all information about a Player:
 ```javascript
 {
     "hero": Hero,
-    "deck": [card_name, card_name, ...],
+    "deck": [DeckCard, DeckCard, ...],
     "hand": [card_name, card_name, ...],
     "graveyard": [card_name, card_name, ...],
     "secrets": [secret_name, secret_name, ...]
@@ -35,9 +35,22 @@ The Player object houses all information about a Player:
 
 `card_name` and `secret_name` are just string representation of the card's name in English.
 
-`deck` should contain only the cards which are still remaining in the deck.
+`deck` contains a list of DeckCard objects
 
-`graveyard` should contain a list of cards which used to be in the deck, but have since been played or discarded.
+`graveyard` should contain a list of cards which  but have been played or discarded.
+
+## Deck Card
+
+```javascript
+{
+    "name": String,
+    "used": Boolean
+}
+```
+
+`name` is the name of the card in English.
+
+`used` signifies if the card has already been drawn or not
 
 ## Hero Object
 The Hero object refers to the avatar of the player in game:
