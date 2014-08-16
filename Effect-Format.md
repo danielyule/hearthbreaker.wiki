@@ -6,6 +6,18 @@ Each effect object has only one required attribute: `action`.  This attribute de
 
 ## Buff
 
+```javascript
+{
+    "action": "buff",
+    "when": "death" | "played" | "damaged" | "turn_ended",
+    "filter": "self" | "spell" | "secret" | "card" | "minion" | "beast" | "murloc" | "demon" | "dragon" | "totem",
+    "target": "self" | "random" |  "random_friendly" | "random_enemy"
+    "attack": Integer,
+    "health": Integer,
+    "players": "friendly" | "enemy" | "both"
+
+}
+```
 Buff will cause the affected minion to gain attack or health when a certain event occurs.
 
 `when` specifies what event will cause the minion be buffed
