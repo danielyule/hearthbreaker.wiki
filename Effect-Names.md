@@ -5,6 +5,7 @@
 * ``Frostwolf Warlord`` - Frostwolf Banner
 * ``Frothing Berserker`` - Berserk
 * ``Mana Wyrm`` - Mana Gorged
+* ``Raid Leader`` - Enhanced
 * ``Scavenging Hyena`` - Well Fed
 * ``Shattered Sun Cleric`` - Cleric's Blessing
 * ``Stormwind Champion`` - Might of Stormwind
