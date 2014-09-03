@@ -9,8 +9,8 @@ Each effect object has only one required attribute: `action`.  This attribute de
 ```javascript
 {
     "action": "buff",
-    "when": "death" | "played" | "damaged" | "turn_ended",
-    "filter": "self" | "spell" | "secret" | "card" | "minion" | "beast" | "murloc" | "demon" | "dragon" | "totem",
+    "when": "death" | "played" | "summoned" | "damaged" | "turn_ended" | "turn_started",
+    "filter": "self" | "spell" | "secret" | "card" | "minion" | "deathrattle" | "beast" | "murloc" | "demon" | "dragon" | "totem",
     "target": "self" | "random" |  "random_friendly" | "random_enemy"
     "attack": Integer,
     "health": Integer,
@@ -25,7 +25,8 @@ Buff will cause the affected minion to gain attack or health when a certain even
 `filter` gives a condition for when the buff should take place.  The precise meaning depends on `when`:
 
  * For **"death"**, it specifies what died.  Valid values are `"self"`, `"minion"`, `"beast"`, `"murloc"`, `"demon"`, `"dragon"` and `"totem"`.
- * For **"played"** it specifies what type of card was played.  Valid values are `"spell"`, `"secret"`, `"card"`, `"minion"`, `"beast"`, `"murloc"`, `"demon"`, `"dragon"` and `"totem"`.
+ * For **"played"** it specifies what type of card was played.  Valid values are `"spell"`, `"secret"`, `"card"`, `"minion"`, `"beast"`, `"murloc"`, `"demon"`, `"dragon"`, `"totem"` and `"deathrattle"`.
+ * For **"summoned"** it specifies what type of minion was summoned.  Valid values are `"minion"`, `"beast"`, `"murloc"`, `"demon"`, `"dragon"`, `"totem"` and `"deathrattle"`
  * For **"damaged"** it specifies what type of minion was damaged.  Valid values are ` "self"`, `"minion"`, `"beast"`, `"murloc"`, `"demon"`, `"dragon"` and `"totem"`.
  * For **"turn_ended"** it specifies what must be present in order to buff.  `null`, `"secret"`, `"minion"`, `"beast"`, `"murloc"`, `"demon"`, `"dragon"` and `"totem"`.
 
