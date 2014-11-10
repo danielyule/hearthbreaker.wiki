@@ -204,7 +204,7 @@ A decrease in health will change only the max health, unless the max health is b
 
 # Events
 
-Events are generated on various changes in the board state.  They are used with [effects][#effects] to perform an action in response to certain circumstances.
+Events are generated on various changes in the board state.  They are used with [effects](#effects) to perform an action in response to certain circumstances.
 
 All events have two properties: `name` and `condition`.  Some events may have additional properties
 
