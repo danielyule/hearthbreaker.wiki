@@ -214,7 +214,7 @@ All events have two properties: `name` and `condition`.  Some events may have ad
 }
 ```
 
-`name is a string describing the event.  Names are listed below.
+`name` is a string describing the event.  Names are listed below.
 
 There are two types of events: [player events](#player-events) which trigger for any part of a player's board, and [minion events](#minion-events) which trigger only for a particular minion.
 
