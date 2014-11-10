@@ -204,9 +204,193 @@ A decrease in health will change only the max health, unless the max health is b
 
 # Events
 
+Events are generated on various changes in the board state.  They are used with [effects][#effects] to perform an action in response to certain circumstances.
+
+All events have two properties: `name` and `condition`.  Some events may have additional properties
+
+```json
+{
+    "name": String,
+}
+```
+
+`name is a string describing the event.  Names are listed below.
+
+There are two types of events: [player events](#player-events) which trigger for any part of a player's board, and [minion events](#minion-events) which trigger only for a particular minion.
+
 ## Player Events
 
+```json
+{
+    "name": String,
+    "player": "friendly" | "enemy" | "both" | "player_one" | "player_two",
+    "condition": Condition
+}
+```
+
+Player events are events which can happen to any character.  They are not localized to a single character.
+
+`player` is the name of the player whose deck, minions or hero is generating the event.  Possible values are `"friendly"`, `"enemy"`, `"both"`, `"player_one"`, `"player_two"`.  `"friendly"`, `"enemy"` and `"both"` are in relation to the owner of the tag.
+
+`condition` specifies a [Condition](#condition) that must be true in order for the event to fire.  For example, a minion event can have a condition attached that only fires when a minion with a battlecry is the cause.  Conditions should be chosen to match with the type of event.  Conditions on cards should be used with card playing conditions, conditions on minions for minion playing conditions, and so on.  The condition is associated with the source of the event, rather than the target (e.g. on the card that caused the spell, rather than the minion being damaged by it).  Restrictions on event targets can be expressed through the (selector)[#selector] associated with the tag.
+
+### Card Played
+
+```json
+{
+    "name": "card_played",
+    "player": "friendly" | "enemy" | "both" | "player_one" | "player_two",
+    "condition": Condition
+}
+```
+
+Triggered when the player plays any card from their hand.
+
+### Spell Cast
+
+```json
+{
+    "name": "spell_cast",
+    "player": "friendly" | "enemy" | "both" | "player_one" | "player_two",
+    "condition": Condition
+}
+```
+
+Triggered when the player uses a spell or secret card.
+
+### Turn Ended
+
+```json
+{
+    "name": "turn_ended",
+    "player": "friendly" | "enemy" | "both" | "player_one" | "player_two",
+    "condition": Condition
+}
+```
+
+Triggered when the player's turn ends.
+
+### Turn Started
+
+```json
+{
+    "name": "turn_started",
+    "player": "friendly" | "enemy" | "both" | "player_one" | "player_two"
+    "condition": Condition
+}
+```
+
+Triggered when the player's turn starts.
+
+### Minion Died
+
+```json
+{
+    "name": "minion_died",
+    "player": "friendly" | "enemy" | "both" | "player_one" | "player_two",
+    "condition": Condition
+}
+```
+
+Triggered when any minion that matches the condition dies.
+
+### Minion Placed
+
+```json
+{
+    "name": "minion_placed",
+    "player": "friendly" | "enemy" | "both" | "player_one" | "player_two",
+    "condition": Condition
+}
+```
+
+Triggered when any minion that matches the condition is first placed on the board.  This happens before the battlecry, and regardless of whether the minion was played from the hand or summoned.
+
+### Minion Summoned
+
+```json
+{
+    "name": "minion_summoned",
+    "player": "friendly" | "enemy" | "both" | "player_one" | "player_two",
+    "condition": Condition
+}
+```
+
+Triggered when any minion that matches the condition is summoned.  This happens after the battlecry, and regardless of whether or not the minion was played from the hand or summoned via a deathrattle or spell.
+
+### After Added
+
+```json
+{
+    "name": "after_added",
+    "player": "friendly" | "enemy" | "both" | "player_one" | "player_two",
+    "condition": Condition
+}
+```
+
+Triggered after any minion that matches the condition is added to the board.  This event is triggered immediately after [Minion Summoned](#minion_summoned), and under the same conditions.  It primarily exists for the knife juggler, who must always throw knives after all other events have taken place.
+
+### Character Healed
+
+```json
+{
+    "name": "character_healed",
+    "player": "friendly" | "enemy" | "both" | "player_one" | "player_two",
+    "condition": Condition
+}
+```
+
+Triggered when any character that matches the condition is healed.  This only triggers when the character's health is actually restored, not just when a healing card or power is used on a character with full health.
+
+### Character Damaged
+
+```json
+{
+    "name": "character_damaged",
+    "player": "friendly" | "enemy" | "both" | "player_one" | "player_two",
+    "condition": Condition
+}
+```
+
+Triggered when any character that matches the condition is damaged.  Will not trigger in the event that only armor was affected.
+
 ## Minion Events
+
+Minion events are tied only to a single minion, and so only fire when that minion makes a move or change.
+
+### Did Damage
+
+```json
+{
+    "name": "did_damage"
+}
+```
+
+Triggered whenever the minion does damage to another character.  This will be triggered regardless of armor on the target.
+
+### Attack
+
+```json
+{
+    "name": "attack"
+}
+```
+
+Triggered whenever the minion attacks another character.
+
+## Composite Events
+
+A composite event is made up of more than one event.  It's expressed as an `"either"` event as follows:
+
+```json
+{
+    "name": "either",
+    "event1": Event,
+    "event2": Event
+}
+```
+
+Either will fire if either one of its subevents fires.  Its main usage is for situations where something happens either when a card is played, or at the end of the player's turn, but it could be used in any way.
 
 # Selectors
 
