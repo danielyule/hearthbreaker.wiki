@@ -202,6 +202,42 @@ A decrease in health will change only the max health, unless the max health is b
 
 `amount` is an integer, positive or negative, that specifies how much to change the health by.  If positive, the health will increase, if negative, it will decrease.
 
+### Stolen
+
+Indicates that this card has been stolen from the opposing player.  Currently this effect is only used for Shadow Madness.  When removed it should revert back to the other player.
+
+```json
+{
+    "name": "stolen"
+}
+```
+
+### Spell Damage Multiplier
+
+Multiplies the spell damage by a specified amount.
+
+```json
+{
+    "name": "spell_damage_multiplier",
+    "amount": Integer
+}
+```
+
+`amount` is an integer specifying how much to multiply the spell damage by.
+
+### Heal Power Multiplier
+
+Multiplies the power of healing cards and hero abilities by the specified amount
+
+```json
+{
+    "name": "heal_power_multiplier",
+    "amount": Integer
+}
+```
+
+`amount` is an integer specifying how much to multiply the healing power by.
+
 # Events
 
 Events are generated on various changes in the board state.  They are used with [effects](#effects) to perform an action in response to certain circumstances.
