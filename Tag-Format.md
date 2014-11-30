@@ -252,7 +252,7 @@ All events have two properties: `name` and `condition`.  Some events may have ad
 
 `name` is a string describing the event.  Names are listed below.
 
-There are two types of events: [player events](#player-events) which trigger for any part of a player's board, and [minion events](#minion-events) which trigger only for a particular minion.
+There are two types of events: [player events](#player-events) which trigger for any part of a player's board, and [character events](#character-events) which trigger only for a particular character.
 
 ## Player Events
 
@@ -268,7 +268,7 @@ Player events are events which can happen to any character.  They are not locali
 
 `player` is the name of the player whose deck, minions or hero is generating the event.  Possible values are `"friendly"`, `"enemy"`, `"both"`, `"player_one"`, `"player_two"`.  `"friendly"`, `"enemy"` and `"both"` are in relation to the owner of the tag.
 
-`condition` specifies a [Condition](#condition) that must be true in order for the event to fire.  For example, a minion event can have a condition attached that only fires when a minion with a battlecry is the cause.  Conditions should be chosen to match with the type of event.  Conditions on cards should be used with card playing conditions, conditions on minions for minion playing conditions, and so on.  The condition is associated with the source of the event, rather than the target (e.g. on the card that caused the spell, rather than the minion being damaged by it).  Restrictions on event targets can be expressed through the [selector](#selector) associated with the tag.
+`condition` specifies a [Condition](#condition) that must be true in order for the event to fire.  For example, a character event can have a condition attached that only fires when a minion with a battlecry is the cause.  Conditions should be chosen to match with the type of event.  Conditions on cards should be used with card playing conditions, conditions on minions for minion playing conditions, and so on.  The condition is associated with the source of the event, rather than the target (e.g. on the card that caused the spell, rather than the minion being damaged by it).  Restrictions on event targets can be expressed through the [selector](#selector) associated with the tag.
 
 ### Card Played
 
@@ -451,5 +451,51 @@ A composite event is made up of more than one event.  It's expressed as an `"eit
 Either will fire if either one of its subevents fires.  Its main usage is for situations where something happens either when a card is played, or at the end of the player's turn, but it could be used in any way.
 
 # Selectors
+
+Selectors are used to specify which objects an aura or effect should affect.  There are four types of selectors: [card selectors](#card-selectors), [character selectors](#character-selectors) [player selectors](#player-selectors) and [weapon selectors](#weapon-selectors).  Each selector can be refined by player and given a condition.  A selector can be seen as finding a list of objects of a particular type, and then refining that list based on a condition.  For example, to cause an aura to affect all friendly beasts on the board, one would use a [minion selector](#minion-selector) with a [minion is type](#minion-is-type) condition and set `player` to `"friendly"`.
+
+All selectors have at least the following properties.
+
+```json
+{
+    "name": String,
+    "player": "friendly" | "enemy" | "both" | "player_one" | "player_two",
+    "condition": Condition (optional)
+}
+```
+
+`name` is a string which identifies the type of the selector.  It may have other properties depending on this value.
+
+`player` is a string which specifies which player's objects should be searched.
+
+`condition` is an optional [condition](#condition) that any selected objects must satisfy.  If it isn't present, then the selector will get a list of all its associated objects.
+
+### Card Selectors
+
+#### Specific Card
+
+#### Spell Selector
+
+#### Secret Selector
+
+#### Battlecry Selector
+
+#### Minion Card Selector
+
+### Character Selectors
+
+#### Character Selector
+
+#### Hero Selector
+
+#### Minion Selector
+
+#### Self Selector
+
+#### Target Selector
+
+### Player Selector
+
+### Weapon Selector
 
 # Conditions
