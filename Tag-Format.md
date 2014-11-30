@@ -268,7 +268,7 @@ Player events are events which can happen to any character.  They are not locali
 
 `player` is the name of the player whose deck, minions or hero is generating the event.  Possible values are `"friendly"`, `"enemy"`, `"both"`, `"player_one"`, `"player_two"`.  `"friendly"`, `"enemy"` and `"both"` are in relation to the owner of the tag.
 
-`condition` specifies a [Condition](#condition) that must be true in order for the event to fire.  For example, a minion event can have a condition attached that only fires when a minion with a battlecry is the cause.  Conditions should be chosen to match with the type of event.  Conditions on cards should be used with card playing conditions, conditions on minions for minion playing conditions, and so on.  The condition is associated with the source of the event, rather than the target (e.g. on the card that caused the spell, rather than the minion being damaged by it).  Restrictions on event targets can be expressed through the (selector)[#selector] associated with the tag.
+`condition` specifies a [Condition](#condition) that must be true in order for the event to fire.  For example, a minion event can have a condition attached that only fires when a minion with a battlecry is the cause.  Conditions should be chosen to match with the type of event.  Conditions on cards should be used with card playing conditions, conditions on minions for minion playing conditions, and so on.  The condition is associated with the source of the event, rather than the target (e.g. on the card that caused the spell, rather than the minion being damaged by it).  Restrictions on event targets can be expressed through the [selector](#selector) associated with the tag.
 
 ### Card Played
 
@@ -280,7 +280,19 @@ Player events are events which can happen to any character.  They are not locali
 }
 ```
 
-Triggered when the player plays any card from their hand.
+Triggered when the player plays any card from their hand.  This event triggers before the card's effect.
+
+### Card Used
+
+```json
+{
+    "name": "card_used",
+    "player": "friendly" | "enemy" | "both" | "player_one" | "player_two",
+    "condition": Condition
+}
+```
+
+Triggered after the player plays any card from their hand.  This event triggers after the card's effect.
 
 ### Spell Cast
 
@@ -390,9 +402,9 @@ Triggered when any character that matches the condition is healed.  This only tr
 
 Triggered when any character that matches the condition is damaged.  Will not trigger in the event that only armor was affected.
 
-## Minion Events
+## Character Events
 
-Minion events are tied only to a single minion, and so only fire when that minion makes a move or change.
+Character events are tied only to a single character, and so only fire when that character makes a move or change.
 
 ### Did Damage
 
@@ -402,7 +414,7 @@ Minion events are tied only to a single minion, and so only fire when that minio
 }
 ```
 
-Triggered whenever the minion does damage to another character.  This will be triggered regardless of armor on the target.
+Triggered whenever the character does damage to another character.  This will be triggered regardless of armor on the target.
 
 ### Attack
 
@@ -412,7 +424,17 @@ Triggered whenever the minion does damage to another character.  This will be tr
 }
 ```
 
-Triggered whenever the minion attacks another character.
+Triggered whenever the character attacks another character.
+
+## Weapon Destroyed
+
+```json
+{
+     "name": "weapon_destroyed"
+}
+```
+
+Triggered whenever the hero's weapon is destroyed.
 
 ## Composite Events
 
