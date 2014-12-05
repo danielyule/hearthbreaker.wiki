@@ -4,6 +4,8 @@ The following is proposal for a serialization format of the current board state 
 
 The proposed format is a JSON based format.  In most cases it relies on standard Hearthstone Terminology, but a standard for effect names and descriptions will have to be agreed upon.
 
+Many of the objects described have tags associated with them.  These tags are documented separately in [[Tag Format]].
+
 ## Game Object
 At the root is the game object, which consists of an array of two Player objects and an integer which gives the index of the player whose turn it is now:
 
@@ -70,10 +72,10 @@ The Hero object refers to the avatar of the player in game:
      "character": "Mage" | "Paladin" | "Druid" | ... ,
      "weapon": Weapon,
      "health": Integer,
+     "armor": Integer,
      "attack": Integer,
      "immune": Boolean,
      "frozen_for": Integer,
-     "windfury": Boolean,
      "used_windfury": Boolean,
      "already_attacked": Boolean
 }
@@ -81,10 +83,10 @@ The Hero object refers to the avatar of the player in game:
 
 Most properties are fairly self explanatory.  `frozen_for` is an integer that specifies how many of the player's turns this hero will be frozen for.  If the hero is frozen on the owning player's turn, then it will be frozen for the remainder of that turn, and the next one, so `frozen_for` will be `2`.  If it is frozen on the opposing player's turn, then `frozen_for` will be `1`.  At the end of the owning player's turn, `frozen_for` will be decremented, until it is 0, and the hero is no longer frozen.
 
-If a hero's `windfury` is set to `True`, then the first time the hero attacks in a turn, `used_windfury` will be set to `True`.  The second time, `already_attacked` will be set to `True`.  This gives a way to know if a can still attack.
+If a a hero has windfury, then the first time the hero attacks in a turn, `used_windfury` will be set to `True`.  The second time, `already_attacked` will be set to `True`.  This gives a way to know if a can still attack.
 
 ## Weapon Object
-The Weapon object simply gives the name of the weapon and its stats.  Any effects (such as from Gladiator's Longbow) can be inferred from the weapon's name
+The Weapon object simply gives the name of the weapon and its stats.  Any effects or deathrattles (such as from Gladiator's Longbow or Death's Bite) can be inferred from the weapon's name
 
 ```javascript
 {
@@ -93,26 +95,6 @@ The Weapon object simply gives the name of the weapon and its stats.  Any effect
      "durability": Integer
 }
 ```
-## CardFilter Object
-
-The CardFilter object is designed to change the mana cost of one or more of the player's cards.  These filters are not generated as an aura effect by a minion on the board, but are generated as an effect (such as battlecry, deathrattle or a spell)  Examples include Frozen Trap, or Loatheb's Battlecry.
-
-```javascript
-{
-     "amount": Integer,
-     "filter": "minion" | "spell" | "secret" | "card",
-     "until": "turn_ended" | "turn_started",
-     "only_first": Boolean
-}
-```
-
-`amount` is the amount to decrease the mana cost of affected cards
-
-`card_filter` is the type of cards to affect.  Possible values are "minion", "spell", "secret" and "card"
-
-`until`: When to remove this effect.  Possible values are are "turn_started" for the start of the next turn and "turn_ended" for the end of the current turn.  The filter will be removed regardless of the `only_first` property.
-
-`only_first` True if this card filter should be removed the first time a player plays a card which matches the filter
 
 ## Minion Object
 
@@ -123,22 +105,16 @@ The Minion object represents a minion as placed on the board.
     "name": String,
     "sequence_id": Integer,
     "position": Integer,
-    "health": Integer,
+    "damage": Integer,
     "max_health": Integer,
     "attack": Integer,
-    "stealth": Boolean,
-    "taunt": Boolean,
     "divine_shield": Boolean,
-    "spell_targetable": Boolean,
-    "windfury": Boolean,
-    "charge": Boolean,
     "exhausted": Boolean,
     "already_attacked": Boolean,
     "windfury_used": Boolean,
     "frozen_for": Integer,
-    "immune": Boolean,
-    "silenced": Boolean,
     "effects": [Effect, Effect, ...]
+    "auras": [Aura, Aura, ...]
 }
 ```
 
@@ -148,34 +124,10 @@ Most properties are fairly self explanatory, and `frozen_for`, `windfury_used` a
 
 `position` is a zero based index of where the minion is on the board.
 
-## Effect Object
-An effect describes something that has happened to a minion, either from its own text, or as a result of a spell or battlecry.  Aura effects from other minions are not counted, except on the minion that is the source.  For example, if a Stormwind Champion is down, each other minion on the board won't have a "PlusOnePlusOne" effect applied, but StormwindChampion will have a "GiveFriendlyMinionsPlusOnePlusOne" effect on it.
+`damage` is used instead of Health because of the interplay between auras and health.
 
-```javascript
-{
-    "name": String
-}
-```
+`attack` represents the base attack of the minion, without any buffs.  These buffs are included in `auras`
 
-The name of the effect is used as a dictionary key to look up the effect and apply it.  So, it is necessary to have a standardized list of possible effects.  The names would be a description of what happens, like "DestroyRandomMinion" or "GiveAdjancentMinionsPlusTwo".
+`effects` is a list of Effects. (See [Tag Format] for more details)
 
-Another possibility is to have a more complex effect object (similar to the effect system in [Focus](http://fluiddruid.net/forum/viewtopic.php?p=23463&t=4808)) such as
-
-```javascript
-{
-   "type": "stealth",
-   "until": "end_turn"
-}
-```
-
-or
-
-```javascript
-{
-    "type": "increase_attack",
-    "filter": "adjacent_minions",
-    "amount": 2
-}
-```
-
-This gives much more flexibility, and will allow for new effects without needing to add to the list of effects in the dictionary.  It has the downside of being more complex.
+`auras` is a list of auras. (See [Tag Format] for more details)
