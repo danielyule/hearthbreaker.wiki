@@ -25,11 +25,13 @@ The Player object houses all information about a Player:
     "deck": [DeckCard, DeckCard, ...],
     "hand": [card_name, card_name, ...],
     "graveyard": [card_name, card_name, ...],
-    "secrets": [secret_name, secret_name, ...]
-    "card_filters": [CardFilter, CardFilter, ...],
-    "minions": [Minion, Minion, ...]
+    "secrets": [secret_name, secret_name, ...],
+    "effects": [Effect, Effect],
+    "auras": [Aura, Aura],
+    "minions": [Minion, Minion, ...],
     "mana": Integer,
-    "max_mana": Integer
+    "max_mana": Integer,
+    "name": String
 }
 ```
 
@@ -38,6 +40,14 @@ The Player object houses all information about a Player:
 `deck` contains a list of DeckCard objects
 
 `graveyard` should contain a list of cards which  but have been played or discarded.
+
+` effects` should contain a list of Effects active on this player. (See [Tag Format] for more details)
+
+` auras` should contain a list of Auras currently affecting this player. (See [Tag Format] for more details)
+
+`mana` and `max_mana` specify how much mana the player has this moment, and what their maxmimum mana are, respectively.
+
+`name` is the name of this player.
 
 ## Deck Card
 
