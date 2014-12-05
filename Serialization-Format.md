@@ -77,13 +77,19 @@ The Hero object refers to the avatar of the player in game:
      "immune": Boolean,
      "frozen_for": Integer,
      "used_windfury": Boolean,
-     "already_attacked": Boolean
+     "already_attacked": Boolean,
+     "effects": [Effect, Effect, ...]
+     "auras": [Aura, Aura, ...]
 }
 ```
 
 Most properties are fairly self explanatory.  `frozen_for` is an integer that specifies how many of the player's turns this hero will be frozen for.  If the hero is frozen on the owning player's turn, then it will be frozen for the remainder of that turn, and the next one, so `frozen_for` will be `2`.  If it is frozen on the opposing player's turn, then `frozen_for` will be `1`.  At the end of the owning player's turn, `frozen_for` will be decremented, until it is 0, and the hero is no longer frozen.
 
-If a a hero has windfury, then the first time the hero attacks in a turn, `used_windfury` will be set to `True`.  The second time, `already_attacked` will be set to `True`.  This gives a way to know if a can still attack.
+If a hero has windfury, then the first time the hero attacks in a turn, `used_windfury` will be set to `True`.  The second time, `already_attacked` will be set to `True`.  This gives a way to know if a can still attack.
+
+`effects` should contain a list of Effects active on this hero. (See [Tag Format] for more details)
+
+`auras` should contain a list of Auras currently affecting this hero. (See [Tag Format] for more details)
 
 ## Weapon Object
 The Weapon object simply gives the name of the weapon and its stats.  Any effects or deathrattles (such as from Gladiator's Longbow or Death's Bite) can be inferred from the weapon's name
