@@ -1,7 +1,7 @@
 Roadmap
 =======
 
-We have a number of features to work on.  If you'd like to be involved, send a message to the [[mailing list]]  (https://groups.google.com/forum/#!forum/hearthstone-simulator-dev) or just jump in.  Clicking on a link will bring you to a description of what's involved.
+We have a number of features to work on.  If you'd like to be involved, send a message to the [mailing list] (https://groups.google.com/forum/#!forum/hearthstone-simulator-dev) or just jump in.  Clicking on a link will bring you to a description of what's involved.
 
 Current projects are:
 
