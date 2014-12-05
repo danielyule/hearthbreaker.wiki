@@ -1,9 +1,5 @@
-Welcome to the hearthstone-simulator wiki!
+Welcome to the HearthBreaker wiki!
+==================================
 
-This wiki is a place to see in-progress ideas develop.
+The wiki has both a [[Roadmap]] of upcoming features, as well as some documentation of [[Formats]] used by Hearthbreaker
 
-Current ideas are:
-
- * [[Network Protocol]]
- * [[Effect System]]
- * [[Serialization Format]]
