@@ -13,7 +13,7 @@ Current projects are:
     The serialization format currently works, but should be improved, both to work with the card Definition Language, and with some of the new cards in GvG.
  * [[Web UI]]
    A web UI for playing against a bot, managing decks and simulating many games should be developed.
- * [[card Definition Language]]
+ * [[Card Definition Language]]
    A JSON based language for defining new cards is being developed.  This language can be shared among simulators, further freeing creators from being stuck on a particular platform.
  * [[Mission Cards]]
    The ability to simulate decks against the Naxxramas bosses would be an excellent feature.
