@@ -452,7 +452,7 @@ Either will fire if either one of its subevents fires.  Its main usage is for si
 
 # Selectors
 
-Selectors are used to specify which objects an aura or effect should affect.  There are four types of selectors: [card selectors](#card-selectors), [character selectors](#character-selectors) [player selectors](#player-selectors) and [weapon selectors](#weapon-selectors).  Each selector can be refined by player and given a condition.  A selector can be seen as finding a list of objects of a particular type, and then refining that list based on a condition.  For example, to cause an aura to affect all friendly beasts on the board, one would use a [minion selector](#minion-selector) with a [minion is type](#minion-is-type) condition and set `player` to `"friendly"`.
+Selectors are used to specify which objects an aura or effect should affect.  There are four types of selectors: [card selectors](#card-selectors), [character selectors](#character-selectors), [player selectors](#player-selectors) and [weapon selectors](#weapon-selectors).  Each selector can be refined by player and given a condition.  A selector can be seen as finding a list of objects of a particular type, and then refining that list based on a condition.  For example, to cause an aura to affect all friendly beasts on the board, one would use a [minion selector](#minion-selector) with a [minion is type](#minion-is-type) condition and set `player` to `"friendly"`.
 
 All selectors have at least the following properties.
 
