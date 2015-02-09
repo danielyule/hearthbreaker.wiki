@@ -10,7 +10,7 @@ Documentation on how to use the replays can be found in the [Replays module](htt
 Complete Replay File Format
 ===========================
 
-The complete replay file format is based on JSON and is based on the Hearthstone Network Protocol.  The JSON object
+The complete replay file format is based on JSON and is based on the Hearthstone Network Protocol.  It is given by the schema at [replay.schema.json](https://github.com/danielyule/hearthbreaker/blob/master/replay.schema.json).  The JSON object
 that forms the basis of the replay has two properties: [header](#header) and [moves](#moves).  **Header** is an object
 that describes the set up of the game, including the deck used by each player, and which cards they were shown and kept
 during the mulligan phase.  **Moves** is an array of objects that describe the actions taken by each player throughout
@@ -119,8 +119,14 @@ Moves is an array of move objects.  Each move object has two attributes: `name` 
 The play move corresponds to the current player playing a card from their hand.  This move three properties:
 `card` (required), `index` (optional) and `target` (optional).
 
-`card` specifies the index of the card in the player's hand.  This is from all cards, not just the cards that can be
-played at the moment.
+`card` is an object which specifies the index of the card in the player's hand, and the index of the option chosen if it is a "Choose One" card.  It has the following form:
+
+```json
+{
+   "card_index": Integer,
+   "option": Integer
+}
+```
 
 `index` specifies the location on the board that the minion should be inserted into, if the card being played is a minion
 
